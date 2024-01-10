@@ -1,3 +1,44 @@
+# Deploy Unified Django‐React Project on Heroku
+
+The current project structure is a practical approach for deploying a full-stack application with a separate frontend and backend for the following reasons:
+
+1. **Separation of Concerns**: Keeping the frontend and backend code in separate directories helps maintain a clear separation of concerns. This makes the codebase easier to understand and manage, especially for larger teams where different people might be working on the frontend and backend.
+
+2. **Scalability**: This structure allows the frontend and backend to scale independently. If you need to add more features to the frontend or backend, you can do so without affecting the other part.
+
+3. **Flexibility**: If you decide to switch to a different frontend or backend framework in the future, having them in separate directories will make the transition easier.
+
+4. **Unified Deployment**: Despite the separation, using a `Procfile` and unified deployment process ensures the entire application can be built, deployed, and scaled as a single unit on Heroku.
+
+---
+
+General file structure:
+
+```bash
+├── backend  <-- This directory contains your Django project. It includes your Django apps, settings, and other backend code.
+│   ├── app
+│   │   ├── asgi.py
+│   │   ├── permissons.py
+│   │   ├── settings.py
+│   │   ├── urls.py
+│   │   └── wsgi.py
+│   ├── manage.py
+│   ├── requirements.txt  <-- This file lists the Python packages that your Django app needs. Heroku uses this file to install these packages.
+│   ├── runtime.txt
+├── docs
+├── frontend  <-- This directory contains your React app. It includes your React components, static files, and other frontend code.
+│   ├── index.html
+│   ├── package.json
+│   ├── public
+│   ├── src
+│   │   ├── components
+│   ├── vite.config.js
+├── Procfile  <-- This file tells Heroku how to run your app. It includes commands to run your Django server and build your React app.
+└── staticfiles
+```
+
+---
+
 Ensure the following is in the settings.py file:
 
 ```python
