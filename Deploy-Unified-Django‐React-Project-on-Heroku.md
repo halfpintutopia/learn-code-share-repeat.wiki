@@ -1,4 +1,4 @@
-**Ensure the following is in the settings.py file:**
+Ensure the following is in the settings.py file:
 
 ```python
 from dotenv import load_dotenv, find_dotenv
@@ -170,7 +170,7 @@ else:
 
 ---
 
-**Set `TemplateView` so that frontend URLs are correct in `urls.py`, and add `api` prefix:**
+Set `TemplateView` so that frontend URLs are correct in `urls.py`, and add `api` prefix:
 
 ```python
 from django.conf import settings
