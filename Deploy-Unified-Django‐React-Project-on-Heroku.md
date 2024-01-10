@@ -15,7 +15,6 @@ ROOT_DIR = BASE_DIR.parent
 
 ...
 
-# Disable the Browsable API in production
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (
         'rest_framework_simplejwt.authentication.JWTAuthentication',
@@ -73,8 +72,6 @@ if not DEBUG:
     # `same-origin` ensures the referrer information is only sent when
     # navigating to the same origin, helping protect user privacy
     SECURE_REFERRER_POLICY = "same-origin"
-
-# Application definition
 
 INSTALLED_APPS = [
     ...
