@@ -1,4 +1,4 @@
-* Ensure the following is in the settings.py file:
+**Ensure the following is in the settings.py file:**
 
 ```python
 from dotenv import load_dotenv, find_dotenv
@@ -168,7 +168,9 @@ else:
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 ```
 
-* Set `TemplateView` so that frontend URLs are correct in `urls.py`, and add `api` prefix:
+---
+
+**Set `TemplateView` so that frontend URLs are correct in `urls.py`, and add `api` prefix:**
 
 ```python
 from django.conf import settings
@@ -189,15 +191,21 @@ if not settings.DEBUG:
     urlpatterns += re_path(".*", TemplateView.as_view(template_name="index.html"))
 ```
 
-* Ensure the `index.html` file is in `backend`.
+---
 
-* Add runtime file:
+Ensure the `index.html` file is in `backend`.
+
+---
+
+Add runtime file:
 
 ```bash
 cd backend && echo "python-3.9.16" >> runtime.txt
 ```
 
-* Create Vite config file:
+---
+
+Create Vite config file:
 
 ```javascript
 import {defineConfig} from 'vite';
@@ -215,13 +223,17 @@ export default defineConfig({
 });
 ```
 
-* Add `staticfiles` directory in root directory:
+---
+
+Add `staticfiles` directory in root directory:
 
 ```bash
 mkdir -p staticfiles && touch staticfiles/.gitignore
 ```
 
-* Create a Procfile:
+---
+
+Create a Procfile:
 
 ```bash
 release: python backend/manage.py makemigrations && python backend/manage.py migrate
