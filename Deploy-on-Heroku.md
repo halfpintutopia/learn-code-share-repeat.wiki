@@ -12,6 +12,32 @@ The current project structure is a practical approach for deploying a full-stack
 
 ---
 
+Set the following configuration variables in Heroku:
+
+* `BUILDPACK_URL`: `https://github.com/heroku/heroku-buildpack-multi.git`
+* `CLOUDINARY_API_KEY`
+* `CLOUDINARY_NAME`
+* `CLOUDINARY_SECRET`
+* `CLOUDINARY_URL`
+* `DATABASE_URL`
+* `DJANGO_ALLOWED_HOSTS`: `heroku-app-name.herokuapp.com`
+* `SECRET_KEY`
+
+Via the GUI:
+
+1. Login to Heroku
+2. Got to Settings tab
+3. Scroll to `Config Vars`
+4. Click `Reveal Config Vars`
+5. Add key value pair
+
+
+Via console:
+
+`heroku config:set KEY=value --app heroku_app`
+
+---
+
 General file structure:
 
 ```bash
@@ -34,7 +60,24 @@ General file structure:
 │   │   ├── components
 │   ├── vite.config.js
 ├── Procfile  <-- This file tells Heroku how to run your app. It includes commands to run your Django server and build your React app.
+└── .buildpacks
+└── .env
 └── staticfiles
+```
+
+---
+
+Add buildpacks:
+
+```bash
+touch .buildpacks
+```
+
+Add the following buildpacks to the file:
+
+```bash
+backend=https://github.com/heroku/heroku-buildpack-python.git
+frontend=https://github.com/heroku/heroku-buildpack-nodejs.git
 ```
 
 ---
@@ -229,7 +272,7 @@ urlpatterns = [
 ]
 
 if not settings.DEBUG:
-    urlpatterns += re_path(".*", TemplateView.as_view(template_name="index.html"))
+    urlpatterns += re_path(".*", TemplateView.as_view(template_name="index.html")),
 ```
 
 ---
