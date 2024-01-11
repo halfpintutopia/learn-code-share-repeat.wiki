@@ -82,6 +82,12 @@ frontend=https://github.com/heroku/heroku-buildpack-nodejs.git
 
 ---
 
+In Heroku, add the following URL to Buildpacks:
+
+* `https://github.com/negativetwelve/heroku-buildpack-subdir`
+
+---
+
 Ensure the following is in the settings.py file:
 
 ```python
